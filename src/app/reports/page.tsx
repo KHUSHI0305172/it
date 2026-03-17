@@ -102,7 +102,40 @@ export default function ReportsPage() {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          {!collapsed && <h3 style={{ margin: 0, color: 'white' }}>IT Asset</h3>}
+          {!collapsed && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <div style={{
+                width: '32px',
+                height: '32px',
+                background: '#3b82f6',
+                borderRadius: '8px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: '18px',
+                fontWeight: 'bold'
+              }}>
+                IT
+              </div>
+              <h3 style={{ margin: 0, color: 'white', fontSize: '16px' }}>Asset Manager</h3>
+            </div>
+          )}
+          {collapsed && (
+            <div style={{
+              width: '32px',
+              height: '32px',
+              background: '#3b82f6',
+              borderRadius: '8px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '18px',
+              fontWeight: 'bold',
+              margin: '0 auto'
+            }}>
+              IT
+            </div>
+          )}
           <button
             onClick={() => setCollapsed(!collapsed)}
             style={{
@@ -178,7 +211,9 @@ export default function ReportsPage() {
         flex: 1, 
         background: '#f3f4f6',
         minHeight: '100vh',
-        transition: 'margin-left 0.3s'
+        transition: 'margin-left 0.3s',
+        display: 'flex',
+        flexDirection: 'column'
       }}>
         {/* Header */}
         <div style={{
@@ -239,7 +274,7 @@ export default function ReportsPage() {
         </div>
 
         {/* Content */}
-        <div style={{ padding: '30px' }}>
+        <div style={{ padding: '30px', flex: 1 }}>
           {/* Report Type Tabs */}
           <div style={{
             background: 'white',
@@ -577,6 +612,18 @@ export default function ReportsPage() {
               </div>
             </div>
           )}
+        </div>
+
+        {/* Footer with Copyright */}
+        <div style={{
+          background: 'white',
+          padding: '15px 30px',
+          borderTop: '1px solid #e5e7eb',
+          textAlign: 'center',
+          color: '#6b7280',
+          fontSize: '14px'
+        }}>
+          © {new Date().getFullYear()} Dcodes tech. All rights reserved.
         </div>
       </div>
     </div>
